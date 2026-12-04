@@ -1,0 +1,181 @@
+ Image coredns-pqc:benchmarks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 574B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 607B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.26.6-alpine
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 89B done
+#4 DONE 0.0s
+
+#5 [build 1/8] FROM docker.io/library/golang:1.26.6-alpine@sha256:3889b425f035be855a72fb4755265311293b6d414521f0a519d819df32222d83
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 36.28kB done
+#6 DONE 0.0s
+
+#7 [build 2/8] WORKDIR /src
+#7 CACHED
+
+#8 [build 3/8] COPY go.mod go.sum ./
+#8 CACHED
+
+#9 [build 4/8] RUN go mod download
+#9 CACHED
+
+#10 [build 5/8] COPY . .
+#10 DONE 0.1s
+
+#11 [build 6/8] RUN CGO_ENABLED=0 go build -trimpath -o /out/coredns ./cmd/coredns
+#11 DONE 7.6s
+
+#12 [build 7/8] RUN CGO_ENABLED=0 go build -trimpath -o /out/keygen ./cmd/keygen
+#12 DONE 0.4s
+
+#13 [build 8/8] RUN CGO_ENABLED=0 go build -trimpath -o /out/verify ./cmd/verify
+#13 DONE 0.5s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.5s done
+#14 writing image sha256:7865796d35aa643faf1b8ca510b627c3803bc35b5e14a2a028e38cf386a8c3d9 done
+#14 naming to docker.io/library/coredns-pqc:benchmarks done
+#14 DONE 0.6s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image coredns-pqc:benchmarks Built 
+ Container coredns-pqc-benchmarks-run-ece09dffde27 Creating 
+ Container coredns-pqc-benchmarks-run-ece09dffde27 Created 
+goos: linux
+goarch: arm64
+pkg: coredns-pqc/benchmarks
+BenchmarkCrypto/MLDSA44/A/Sign  	    3926	    280157 ns/op	   40728 B/op	      24 allocs/op
+BenchmarkCrypto/MLDSA44/A/Sign  	    4290	    283042 ns/op	   40728 B/op	      24 allocs/op
+BenchmarkCrypto/MLDSA44/A/Sign  	    3734	    283403 ns/op	   40728 B/op	      24 allocs/op
+BenchmarkCrypto/MLDSA44/A/Verify         	   13368	     89569 ns/op	   28856 B/op	      20 allocs/op
+BenchmarkCrypto/MLDSA44/A/Verify         	   13648	     87454 ns/op	   28856 B/op	      20 allocs/op
+BenchmarkCrypto/MLDSA44/A/Verify         	   13886	     86436 ns/op	   28856 B/op	      20 allocs/op
+BenchmarkCrypto/MLDSA44/DNSKEY/Sign      	    4460	    288497 ns/op	   44840 B/op	      24 allocs/op
+BenchmarkCrypto/MLDSA44/DNSKEY/Sign      	    4042	    290211 ns/op	   44840 B/op	      24 allocs/op
+BenchmarkCrypto/MLDSA44/DNSKEY/Sign      	    4039	    285027 ns/op	   44840 B/op	      24 allocs/op
+BenchmarkCrypto/MLDSA44/DNSKEY/Verify    	   13047	     91737 ns/op	   32968 B/op	      20 allocs/op
+BenchmarkCrypto/MLDSA44/DNSKEY/Verify    	   12919	     93012 ns/op	   32968 B/op	      20 allocs/op
+BenchmarkCrypto/MLDSA44/DNSKEY/Verify    	   13150	     91193 ns/op	   32968 B/op	      20 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/A/Sign   	   40851	     29410 ns/op	   12200 B/op	      98 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/A/Sign   	   40693	     29931 ns/op	   12200 B/op	      98 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/A/Sign   	   39961	     29862 ns/op	   12200 B/op	      98 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/A/Verify 	   19548	     61305 ns/op	    6840 B/op	      53 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/A/Verify 	   19767	     60380 ns/op	    6840 B/op	      53 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/A/Verify 	   19892	     60413 ns/op	    6840 B/op	      53 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/DNSKEY/Sign         	   40674	     29737 ns/op	   12328 B/op	      97 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/DNSKEY/Sign         	   39925	     30244 ns/op	   12328 B/op	      97 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/DNSKEY/Sign         	   39754	     30335 ns/op	   12328 B/op	      97 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/DNSKEY/Verify       	   19932	     60138 ns/op	    6968 B/op	      52 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/DNSKEY/Verify       	   19554	     60897 ns/op	    6968 B/op	      52 allocs/op
+BenchmarkCrypto/ECDSAP256SHA256/DNSKEY/Verify       	   19598	     60988 ns/op	    6968 B/op	      52 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/UnsignedA           	   68293	     17231 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5360 B/op	      76 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/UnsignedA           	   69571	     17635 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5360 B/op	      76 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/UnsignedA           	   67387	     17811 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5360 B/op	      76 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/A                   	    1506	    787372 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142542 B/op	     224 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/A                   	    1641	    746989 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142542 B/op	     224 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/A                   	    1550	    744057 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142542 B/op	     224 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/DNSKEY              	    1500	    813512 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198320 B/op	     237 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/DNSKEY              	    1426	    821049 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198320 B/op	     237 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/DNSKEY              	    1537	    807761 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198320 B/op	     237 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/Cold                	     775	   1541000 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  340862 B/op	     461 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/Cold                	     741	   1552461 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  340862 B/op	     461 allocs/op
+BenchmarkLookup/MLDSA44/RTT_0ms/Cold                	     754	   1547909 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  340862 B/op	     461 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/UnsignedA           	     198	   6041723 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/UnsignedA           	     199	   6000959 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/UnsignedA           	     198	   6015570 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/A                   	      49	  22880816 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142733 B/op	     226 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/A                   	      48	  22970673 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142733 B/op	     226 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/A                   	      57	  22813683 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142732 B/op	     226 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/DNSKEY              	      48	  23787216 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198513 B/op	     239 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/DNSKEY              	      48	  23712219 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198512 B/op	     239 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/DNSKEY              	      58	  22926887 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198511 B/op	     239 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/Cold                	      25	  47651429 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  341243 B/op	     465 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/Cold                	      24	  45877862 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  341244 B/op	     465 allocs/op
+BenchmarkLookup/MLDSA44/RTT_5ms/Cold                	      24	  45445146 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  341244 B/op	     465 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/UnsignedA          	      50	  22947069 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/UnsignedA          	      55	  23260942 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/UnsignedA          	      52	  22759464 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/A                  	      15	  72393830 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142728 B/op	     226 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/A                  	      15	  70934341 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142728 B/op	     226 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/A                  	      15	  71198348 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142728 B/op	     226 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/DNSKEY             	      15	  71860845 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198514 B/op	     239 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/DNSKEY             	      16	  71038910 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198513 B/op	     239 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/DNSKEY             	      15	  72195963 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198514 B/op	     239 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/Cold               	       8	 142110644 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  341251 B/op	     465 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/Cold               	       7	 145653326 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  341234 B/op	     465 allocs/op
+BenchmarkLookup/MLDSA44/RTT_20ms/Cold               	       7	 143679044 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  341234 B/op	     465 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/UnsignedA          	      21	  53369341 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/UnsignedA          	      21	  53153204 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/UnsignedA          	      22	  53304583 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/A                  	       7	 162600118 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142728 B/op	     226 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/A                  	       7	 162362057 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142728 B/op	     226 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/A                  	       7	 162088425 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      2558 response-B/op	  142728 B/op	     226 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/DNSKEY             	       7	 161827864 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198506 B/op	     239 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/DNSKEY             	       7	 161173927 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198506 B/op	     239 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/DNSKEY             	       7	 162318688 ns/op	         1.000 TCP-fallbacks/op	         2.000 exchanges/op	         3.000 modeled-RTTs/op	      3862 response-B/op	  198506 B/op	     239 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/Cold               	       4	 321832079 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  341236 B/op	     465 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/Cold               	       4	 323124001 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  341236 B/op	     465 allocs/op
+BenchmarkLookup/MLDSA44/RTT_50ms/Cold               	       4	 324151578 ns/op	         2.000 TCP-fallbacks/op	         4.000 exchanges/op	         6.000 modeled-RTTs/op	      6420 response-B/op	  341236 B/op	     465 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/UnsignedA   	   61362	     17770 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5360 B/op	      76 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/UnsignedA   	   68308	     17722 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5360 B/op	      76 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/UnsignedA   	   67903	     18066 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5360 B/op	      76 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/A           	    9721	    124383 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25193 B/op	     237 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/A           	    9838	    126013 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25193 B/op	     237 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/A           	    9733	    126145 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25192 B/op	     237 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/DNSKEY      	    9732	    127108 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31225 B/op	     254 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/DNSKEY      	    9214	    129843 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31225 B/op	     254 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/DNSKEY      	    9801	    125903 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31225 B/op	     254 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/Cold        	    4788	    250178 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56402 B/op	     491 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/Cold        	    4879	    249760 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56402 B/op	     491 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_0ms/Cold        	    4741	    256736 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56403 B/op	     491 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/UnsignedA   	     199	   6029828 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/UnsignedA   	     198	   6016507 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/UnsignedA   	     199	   6009874 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/A           	     175	   6777884 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25290 B/op	     238 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/A           	     180	   6523280 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25289 B/op	     238 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/A           	     189	   6378055 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25288 B/op	     238 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/DNSKEY      	     181	   6447599 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31322 B/op	     255 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/DNSKEY      	     178	   6558383 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31322 B/op	     255 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/DNSKEY      	     192	   6224276 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31321 B/op	     255 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/Cold        	      97	  12562501 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56593 B/op	     493 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/Cold        	      99	  12623873 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56596 B/op	     493 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_5ms/Cold        	      99	  12828754 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56592 B/op	     493 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/UnsignedA  	      49	  22826270 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/UnsignedA  	      52	  22488564 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/UnsignedA  	      54	  22670876 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/A          	      52	  23710659 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25290 B/op	     238 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/A          	      54	  23382330 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25285 B/op	     238 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/A          	      48	  23651237 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25289 B/op	     238 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/DNSKEY     	      50	  23631866 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31321 B/op	     255 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/DNSKEY     	      54	  23108056 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31318 B/op	     255 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/DNSKEY     	      49	  23567524 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31319 B/op	     255 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/Cold       	      24	  47240332 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56591 B/op	     493 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/Cold       	      26	  46679620 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56594 B/op	     493 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_20ms/Cold       	      24	  47502585 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56596 B/op	     493 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/UnsignedA  	      21	  53379490 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/UnsignedA  	      22	  53016114 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/UnsignedA  	      21	  53263762 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	        57.00 response-B/op	    5456 B/op	      77 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/A          	      21	  53523316 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25287 B/op	     238 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/A          	      22	  53535080 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25292 B/op	     238 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/A          	      21	  53433485 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       161.0 response-B/op	   25290 B/op	     238 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/DNSKEY     	      22	  53899743 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31323 B/op	     255 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/DNSKEY     	      22	  53064565 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31318 B/op	     255 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/DNSKEY     	      22	  53859394 ns/op	         0 TCP-fallbacks/op	         1.000 exchanges/op	         1.000 modeled-RTTs/op	       221.0 response-B/op	   31313 B/op	     255 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/Cold       	      10	 106633384 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56595 B/op	     493 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/Cold       	      10	 107260040 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56596 B/op	     493 allocs/op
+BenchmarkLookup/ECDSAP256SHA256/RTT_50ms/Cold       	      10	 108466028 ns/op	         0 TCP-fallbacks/op	         2.000 exchanges/op	         2.000 modeled-RTTs/op	       382.0 response-B/op	   56590 B/op	     493 allocs/op
+PASS
+ok  	coredns-pqc/benchmarks	146.021s

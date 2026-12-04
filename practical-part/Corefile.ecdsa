@@ -1,0 +1,7 @@
+.:1053 {
+    errors
+    log
+    ecdsa pqc.test. /keys/ecdsa-p256.pem {
+        max_udp 1232
+    }
+}

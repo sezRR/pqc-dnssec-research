@@ -1,0 +1,37 @@
+Recorded UTC: 2026-10-06T09:37:37.365416+00:00
+Benchmark settings: -benchtime=1s -count=3 -cpu=1 -benchmem; race detector OFF.
+
+$ go version
+go version go1.26.6 darwin/arm64
+
+$ go env GOOS GOARCH
+darwin
+arm64
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+
+$ sysctl -n machdep.cpu.brand_string hw.memsize hw.logicalcpu
+Apple M4 Pro
+51539607552
+14
+
+$ docker context show
+orbstack
+
+$ docker info --format {{.ServerVersion}} {{.OSType}} {{.Architecture}} CPUs={{.NCPU}} Memory={{.MemTotal}}
+29.4.0 linux aarch64 CPUs=14 Memory=16818978816
+
+$ docker compose version
+Docker Compose version v5.1.2
+
+$ docker compose run --rm --no-deps -T --entrypoint go benchmarks version
+go version go1.26.6 linux/arm64
+
+$ docker compose run --rm --no-deps -T --entrypoint uname benchmarks -srmo
+Linux 7.0.14-orbstack-00380-ga7e0a2dc9535 aarch64 Linux
+
+$ git rev-parse HEAD
+da5cd91ad9d3913cde620b46465abd2903b43bd2

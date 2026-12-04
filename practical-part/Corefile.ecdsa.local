@@ -1,0 +1,8 @@
+.:1054 {
+    bind 127.0.0.1
+    errors
+    log
+    ecdsa pqc.test. keys/native-ecdsa/private/ecdsa-p256.pem {
+        max_udp 1232
+    }
+}

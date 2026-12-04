@@ -1,0 +1,7 @@
+ Container coredns-pqc-verifier-run-4ad483162f44 Creating 
+ Container coredns-pqc-verifier-run-4ad483162f44 Created 
+pqc.test. DNSKEY: UDP 37 bytes TC=1 -> TCP 3841 bytes TC=0
+DNSKEY verified against local SHA-256 DS: algorithm=18 key-tag=357
+www.pqc.test. A: UDP 41 bytes TC=1 -> TCP 2541 bytes TC=0
+VALID: www.pqc.test. A, ML-DSA-44 (1312-byte key, 2420-byte signature)
+PASS: tampered signed data rejected

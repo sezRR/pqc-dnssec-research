@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1460" viewBox="0 0 1400 1460" role="img" aria-labelledby="title description">
+  <title id="title">CoreDNS DNSSEC lab — system design and architecture</title>
+  <desc id="description">Two isolated Docker Compose environments serve the same pqc.test zone. Each offline key generator provisions its own private signing volume and public DNSKEY and DS trust-anchor volume. Only CoreDNS reads the private key, and only the verifier reads the public trust volume. ML-DSA-44 uses algorithm 18 and host port 1053; ECDSA P-256 uses algorithm 13 and host port 1054. Verifiers query over UDP with TCP fallback and authenticate DNSKEY and data signatures against a locally provisioned DS. A separate Go benchmark harness creates temporary keys and loopback servers, adds controlled application-level latency, and records crypto and transport measurements.</desc>
+  <defs>
+    <marker id="data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0369a1"/>
+    </marker>
+    <marker id="provision-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .title { font-size: 30px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 15px; fill: #475569; }
+      .heading { font-size: 19px; font-weight: 650; fill: #0f172a; }
+      .label { font-size: 15px; font-weight: 650; fill: #0f172a; }
+      .detail { font-size: 12px; fill: #334155; }
+      .note { font-size: 13px; fill: #475569; }
+      .tiny { font-size: 11px; fill: #475569; }
+      .panel { fill: #fff; stroke: #cbd5e1; stroke-width: 1; }
+      .process { fill: #ede9fe; stroke: #a78bfa; stroke-width: 1; }
+      .private { fill: #fff7ed; stroke: #fb923c; stroke-width: 1; }
+      .public { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1; }
+      .server { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1; }
+      .client { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1; }
+      .neutral { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+      .step { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1; }
+      .data { fill: none; stroke: #0369a1; stroke-width: 2; marker-end: url(#data-arrow); }
+      .both { marker-start: url(#data-arrow); }
+      .provision { fill: none; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 5 4; marker-end: url(#provision-arrow); }
+      .flow { fill: none; stroke: #0f766e; stroke-width: 1.8; marker-end: url(#flow-arrow); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1460" fill="#f1f5f9"/>
+  <text class="title" x="40" y="53">CoreDNS DNSSEC lab</text>
+  <text class="subtitle" x="40" y="81">System design and architecture · ML-DSA-44 versus ECDSA P-256/SHA-256</text>
+  <path class="provision" d="M 42 112 H 82"/>
+  <text class="note" x="94" y="117">Local provisioning / read-only key mounts</text>
+  <path class="data both" d="M 442 112 H 482"/>
+  <text class="note" x="494" y="117">DNS request / response</text>
+  <text class="note" x="1005" y="117">Docker Compose on OrbStack</text>
+
+  <!-- Deployment: the two environments never share signing or trust volumes. -->
+  <rect class="panel" x="40" y="140" width="640" height="650" rx="16"/>
+  <text class="heading" x="64" y="174">ML-DSA-44 environment</text>
+  <text class="note" x="64" y="195">Algorithm 18 · post-quantum signing with Cloudflare CIRCL</text>
+  <rect class="process" x="230" y="217" width="260" height="72" rx="10"/>
+  <text class="label" x="360" y="242" text-anchor="middle">keygen</text>
+  <text class="detail" x="360" y="261" text-anchor="middle">cmd/keygen → internal/keys</text>
+  <text class="detail" x="360" y="279" text-anchor="middle">OS entropy · network_mode: none</text>
+  <path class="provision" d="M 360 289 V 316 H 206 V 353"/>
+  <path class="provision" d="M 360 289 V 316 H 516 V 353"/>
+  <text class="tiny" x="360" y="339" text-anchor="middle">Provision once; reuse on restart</text>
+  <rect class="private" x="74" y="353" width="264" height="94" rx="10"/>
+  <text class="label" x="94" y="378">signing_keys</text>
+  <text class="detail" x="94" y="400">Private 32-byte ML-DSA seed</text>
+  <text class="detail" x="94" y="421">mldsa44.seed</text>
+  <rect class="public" x="384" y="353" width="264" height="94" rx="10"/>
+  <text class="label" x="404" y="378">trust_anchors</text>
+  <text class="detail" x="404" y="400">dnskey.zone · public DNSKEY</text>
+  <text class="detail" x="404" y="421">trust-anchor.ds · SHA-256 DS</text>
+  <path class="provision" d="M 206 447 V 507"/>
+  <path class="provision" d="M 516 447 V 507"/>
+  <text class="tiny" x="220" y="479">Read-only</text>
+  <text class="tiny" x="530" y="479">Read-only</text>
+  <rect class="server" x="74" y="507" width="264" height="150" rx="10"/>
+  <text class="label" x="94" y="533">coredns:1053</text>
+  <text class="detail" x="94" y="554">cmd/coredns → CoreDNS</text>
+  <text class="detail" x="94" y="575">Corefile → pqc directive</text>
+  <text class="detail" x="94" y="596">plugin/pqc → pqc/ → CIRCL</text>
+  <text class="detail" x="94" y="617">Online signatures; UDP cap 1,232 B</text>
+  <text class="detail" x="94" y="638">Oversized UDP answer → TC=1</text>
+  <rect class="client" x="384" y="507" width="264" height="150" rx="10"/>
+  <text class="label" x="404" y="533">verifier</text>
+  <text class="detail" x="404" y="554">cmd/verify → client/</text>
+  <text class="detail" x="404" y="575">UDP first; fresh TCP on TC=1</text>
+  <text class="detail" x="404" y="596">internal/dnssec → pqc/</text>
+  <text class="detail" x="404" y="617">DS + DNSKEY and data signatures</text>
+  <text class="detail" x="404" y="638">No access to private signing key</text>
+  <path class="data both" d="M 338 582 H 384"/>
+  <text class="tiny" x="361" y="569" text-anchor="middle">DNS</text>
+  <path class="data both" d="M 206 657 V 710"/>
+  <text class="tiny" x="220" y="685">UDP + TCP</text>
+  <rect class="neutral" x="74" y="710" width="264" height="44" rx="8"/>
+  <text class="detail" x="206" y="737" text-anchor="middle">Host access: 127.0.0.1:1053</text>
+  <text class="tiny" x="384" y="724">Signed A and DNSKEY exceed UDP cap.</text>
+  <text class="tiny" x="384" y="744">Full signed answers arrive over TCP.</text>
+
+  <rect class="panel" x="720" y="140" width="640" height="650" rx="16"/>
+  <text class="heading" x="744" y="174">ECDSA baseline environment</text>
+  <text class="note" x="744" y="195">Algorithm 13 · classical P-256/SHA-256 · ecdsa Compose profile</text>
+  <rect class="process" x="910" y="217" width="260" height="72" rx="10"/>
+  <text class="label" x="1040" y="242" text-anchor="middle">keygen-ecdsa</text>
+  <text class="detail" x="1040" y="261" text-anchor="middle">cmd/keygen -algorithm ecdsa</text>
+  <text class="detail" x="1040" y="279" text-anchor="middle">OS entropy · network_mode: none</text>
+  <path class="provision" d="M 1040 289 V 316 H 886 V 353"/>
+  <path class="provision" d="M 1040 289 V 316 H 1196 V 353"/>
+  <text class="tiny" x="1040" y="339" text-anchor="middle">Provision once; reuse on restart</text>
+  <rect class="private" x="754" y="353" width="264" height="94" rx="10"/>
+  <text class="label" x="774" y="378">ecdsa_signing_keys</text>
+  <text class="detail" x="774" y="400">Private P-256 key · PKCS#8 PEM</text>
+  <text class="detail" x="774" y="421">ecdsa-p256.pem</text>
+  <rect class="public" x="1064" y="353" width="264" height="94" rx="10"/>
+  <text class="label" x="1084" y="378">ecdsa_trust_anchors</text>
+  <text class="detail" x="1084" y="400">dnskey.zone · public DNSKEY</text>
+  <text class="detail" x="1084" y="421">trust-anchor.ds · SHA-256 DS</text>
+  <path class="provision" d="M 886 447 V 507"/>
+  <path class="provision" d="M 1196 447 V 507"/>
+  <text class="tiny" x="900" y="479">Read-only</text>
+  <text class="tiny" x="1210" y="479">Read-only</text>
+  <rect class="server" x="754" y="507" width="264" height="150" rx="10"/>
+  <text class="label" x="774" y="533">coredns-ecdsa:1053</text>
+  <text class="detail" x="774" y="554">cmd/coredns → CoreDNS</text>
+  <text class="detail" x="774" y="575">Corefile.ecdsa → ecdsa directive</text>
+  <text class="detail" x="774" y="596">plugin/pqc → ecdsa/</text>
+  <text class="detail" x="774" y="617">Go P-256 + miekg/dns DNSSEC</text>
+  <text class="detail" x="774" y="638">Same online signing and UDP cap</text>
+  <rect class="client" x="1064" y="507" width="264" height="150" rx="10"/>
+  <text class="label" x="1084" y="533">verifier-ecdsa</text>
+  <text class="detail" x="1084" y="554">cmd/verify → client/</text>
+  <text class="detail" x="1084" y="575">UDP first; TCP fallback supported</text>
+  <text class="detail" x="1084" y="596">internal/dnssec → ecdsa/</text>
+  <text class="detail" x="1084" y="617">DS + DNSKEY and data signatures</text>
+  <text class="detail" x="1084" y="638">No access to private signing key</text>
+  <path class="data both" d="M 1018 582 H 1064"/>
+  <text class="tiny" x="1041" y="569" text-anchor="middle">DNS</text>
+  <path class="data both" d="M 886 657 V 710"/>
+  <text class="tiny" x="900" y="685">UDP + TCP</text>
+  <rect class="neutral" x="754" y="710" width="264" height="44" rx="8"/>
+  <text class="detail" x="886" y="737" text-anchor="middle">Host access: 127.0.0.1:1054</text>
+  <text class="tiny" x="1064" y="724">Signed A and DNSKEY fit over UDP.</text>
+  <text class="tiny" x="1064" y="744">64-byte key and 64-byte signatures.</text>
+  <text class="note" x="40" y="817">Same fixed zone: pqc.test. · A / NS / SOA / DNSKEY · TTL 300 s · separate private keys and local trust anchors</text>
+
+  <!-- The network key must be pinned before either signature is trusted. -->
+  <rect class="panel" x="40" y="846" width="1320" height="178" rx="16"/>
+  <text class="heading" x="64" y="879">Verification and trust flow</text>
+  <rect class="step" x="62" y="903" width="236" height="78" rx="9"/>
+  <text class="label" x="80" y="931">1. Load local DS</text>
+  <text class="detail" x="80" y="951">Provisioned out of band</text>
+  <text class="detail" x="80" y="969">Never fetched from DNS</text>
+  <path class="flow" d="M 298 942 H 322"/>
+  <rect class="step" x="322" y="903" width="236" height="78" rx="9"/>
+  <text class="label" x="340" y="931">2. Fetch DNSKEY + RRSIG</text>
+  <text class="detail" x="340" y="951">UDP with DO=1</text>
+  <text class="detail" x="340" y="969">Retry TCP if TC=1</text>
+  <path class="flow" d="M 558 942 H 582"/>
+  <rect class="step" x="582" y="903" width="236" height="78" rx="9"/>
+  <text class="label" x="600" y="931">3. Match DNSKEY to DS</text>
+  <text class="detail" x="600" y="951">Owner, algorithm, and key tag</text>
+  <text class="detail" x="600" y="969">Full SHA-256 digest must match</text>
+  <path class="flow" d="M 818 942 H 842"/>
+  <rect class="step" x="842" y="903" width="236" height="78" rx="9"/>
+  <text class="label" x="860" y="931">4. Verify DNSKEY RRset</text>
+  <text class="detail" x="860" y="951">Use the authenticated key</text>
+  <text class="detail" x="860" y="969">Check signature and validity time</text>
+  <path class="flow" d="M 1078 942 H 1102"/>
+  <rect class="step" x="1102" y="903" width="236" height="78" rx="9"/>
+  <text class="label" x="1120" y="931">5. Fetch + verify data</text>
+  <text class="detail" x="1120" y="951">A / NS / SOA / DNSKEY + RRSIG</text>
+  <text class="detail" x="1120" y="969">Optional tampering rejection test</text>
+  <text class="note" x="64" y="1007">A self-signed DNSKEY alone is not trust. Servers never assert AD; the Go verifier authenticates answers locally.</text>
+
+  <!-- Benchmarks create their own fixtures, not clients of the Compose services. -->
+  <rect class="panel" x="40" y="1050" width="1320" height="270" rx="16"/>
+  <text class="heading" x="64" y="1084">Independent Go benchmark harness</text>
+  <text class="note" x="64" y="1104">Runs natively or in the benchmarks container; does not query the deployed Compose servers or use their volumes.</text>
+  <rect class="process" x="66" y="1126" width="250" height="130" rx="10"/>
+  <text class="label" x="84" y="1153">go test ./benchmarks</text>
+  <text class="detail" x="84" y="1175">crypto_test.go · network_test.go</text>
+  <text class="detail" x="84" y="1196">Unsigned A / signed A / DNSKEY</text>
+  <text class="detail" x="84" y="1217">Cold DNSKEY + A validation</text>
+  <text class="detail" x="84" y="1238">Crypto-only Sign / Verify cases</text>
+  <path class="data" d="M 316 1191 H 366"/>
+  <rect class="server" x="366" y="1126" width="294" height="130" rx="10"/>
+  <text class="label" x="384" y="1153">Real loopback UDP / TCP</text>
+  <text class="detail" x="384" y="1175">client.Exchange → ephemeral sockets</text>
+  <text class="detail" x="384" y="1196">Target RTT: 0 / 5 / 20 / 50 ms</text>
+  <text class="detail" x="384" y="1217">+1 RTT delay per DNS exchange</text>
+  <text class="detail" x="384" y="1238">+1 RTT per fresh TCP handshake</text>
+  <path class="data" d="M 660 1191 H 710"/>
+  <rect class="server" x="710" y="1126" width="250" height="130" rx="10"/>
+  <text class="label" x="728" y="1153">Shared plugin/pqc handler</text>
+  <text class="detail" x="728" y="1175">Temporary in-memory keys</text>
+  <text class="detail" x="728" y="1196">ML-DSA-44 or ECDSA P-256</text>
+  <text class="detail" x="728" y="1217">Same zone, signing, and UDP cap</text>
+  <text class="detail" x="728" y="1238">Signed responses verified by client</text>
+  <path class="flow" d="M 960 1191 H 1010"/>
+  <rect class="public" x="1010" y="1126" width="324" height="130" rx="10"/>
+  <text class="label" x="1028" y="1153">Measurements and report</text>
+  <text class="detail" x="1028" y="1175">ns/op · B/op · allocs/op · TCP fallbacks</text>
+  <text class="detail" x="1028" y="1196">Received DNS bytes · modeled RTTs</text>
+  <text class="detail" x="1028" y="1217">benchmarks/results/*.txt</text>
+  <text class="detail" x="1028" y="1238">benchmarks/REPORT.md</text>
+  <text class="note" x="64" y="1284">Signed lookup: ECDSA = 1 modeled RTT; ML-DSA-44 = 3. Cold validation repeats twice: 2 versus 6 RTTs.</text>
+  <text class="note" x="64" y="1304">Crypto cases bypass the network. Transport delays are application-level; no bandwidth, loss, or kernel network emulation.</text>
+
+  <rect class="neutral" x="40" y="1344" width="1320" height="76" rx="12"/>
+  <text class="label" x="64" y="1372">Scope and boundaries</text>
+  <text class="note" x="64" y="1397">Positive authoritative lab answers only: no recursion, public-root delegation-chain validation, or NSEC/NSEC3 denial proofs.</text>
+  <text class="tiny" x="40" y="1445">Source: compose.yaml · cmd/ · internal/keys/ · internal/dnssec/ · client/ · plugin/pqc/ · pqc/ · ecdsa/ · benchmarks/</text>
+</svg>

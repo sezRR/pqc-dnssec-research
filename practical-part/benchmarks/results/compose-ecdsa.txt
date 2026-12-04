@@ -1,0 +1,7 @@
+ Container coredns-pqc-verifier-ecdsa-run-564086f3bb2c Creating 
+ Container coredns-pqc-verifier-ecdsa-run-564086f3bb2c Created 
+pqc.test. DNSKEY: UDP 237 bytes TC=0
+DNSKEY verified against local SHA-256 DS: algorithm=13 key-tag=15278
+www.pqc.test. A: UDP 185 bytes TC=0
+VALID: www.pqc.test. A, ECDSAP256SHA256 (64-byte key, 64-byte signature)
+PASS: tampered signed data rejected
