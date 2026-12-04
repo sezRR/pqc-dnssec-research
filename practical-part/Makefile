@@ -1,4 +1,4 @@
-.PHONY: up demo up-ecdsa demo-ecdsa down test vet keys keys-ecdsa verify verify-ecdsa bench bench-docker netem-up netem-matrix netem-smoke
+.PHONY: up demo up-ecdsa demo-ecdsa down test vet keys keys-ecdsa verify verify-ecdsa bench bench-docker netem-up netem-matrix netem-smoke plots
 
 BENCH_TIME ?= 1s
 BENCH_COUNT ?= 3
@@ -55,3 +55,7 @@ netem-matrix:
 
 netem-smoke:
 	RUN_ID=smoke DELAYS="0 25" LOSSES="0 5" COUNT=20 scripts/run_matrix.sh
+
+# Figures for a netem run: make plots [RUN=benchmarks/results/netem/<run-id>]
+plots:
+	Rscript analysis/plots.R $(RUN)

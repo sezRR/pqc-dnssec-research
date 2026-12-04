@@ -305,6 +305,21 @@ Results go to `benchmarks/results/netem/<run-id>/`, one directory per cell
 `server-cpu.txt`, `server-mem.txt`, `tc-*.txt`) plus `environment.txt` and
 the two summaries. Raw `capture.pcap` files are gitignored.
 
+**Figures.** `make plots` (R with ggplot2, dplyr, tidyr, readr, scales and
+jsonlite) draws the newest run into `<run-id>/figures/`; `make plots
+RUN=benchmarks/results/netem/<run-id>` picks another. Each figure comes as a
+vector PDF for LaTeX and a 300 dpi PNG, sized for IEEE columns (3.5 or
+7.16 in), and `figures/data/` holds the numbers plotted in each one as CSV:
+
+| Figure | Shows |
+| --- | --- |
+| `fig1_size` | wire bytes and packets per lookup, no loss (RQ1) |
+| `fig2_cpu` | CoreDNS and client CPU per query, back-to-back queries |
+| `fig3_latency_model` | median latency vs nominal RTT, with T = k · RTT |
+| `fig4_latency_loss` | median and p95 latency vs loss, one panel per RTT (RQ2) |
+| `fig5_latency_ecdf` | share of lookups completed vs latency at 100 ms RTT |
+| `fig6_loss_model` | lookups hit by loss vs P = 1 - (1 - p)^n, 95 % intervals |
+
 **Testbed caveat.** Inside the OrbStack VM, timers fire 1-4 ms late and waking
 a process adds more, so each emulated round trip takes a few milliseconds more
 than 2*d*: at a nominal 50 ms RTT, about 55 ms for ICMP and 58 ms for a DNS
@@ -326,6 +341,7 @@ miekg/dns, UDP budgets, DO behavior, and complete signed answers after TCP retry
 - `cmd/coredns/`, `cmd/keygen/`, `cmd/verify/`: runnable Go tools.
 - `cmd/bench/`, `cmd/netsummary/`, `scripts/`: network-emulation matrix
   (bench client, summary, netem shaping and orchestration).
+- `analysis/plots.R`: report figures and their data for a matrix run.
 - `compose.yaml`, `Dockerfile`, `Corefile`: OrbStack-compatible container demo.
 
 References: [CIRCL](https://github.com/cloudflare/circl),
