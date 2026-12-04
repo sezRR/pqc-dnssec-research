@@ -22,7 +22,7 @@ suppressPackageStartupMessages({
 
 args <- commandArgs(trailingOnly = TRUE)
 run_dir <- if (length(args) >= 1) args[[1]] else {
-  runs <- list.dirs("benchmarks/results/netem", recursive = FALSE)
+  runs <- list.dirs("../benchmarks/results/netem", recursive = FALSE)
   runs <- sort(runs[file.exists(file.path(runs, "summary.csv"))])
   if (length(runs) == 0) stop("no run with summary.csv under benchmarks/results/netem")
   tail(runs, 1)
