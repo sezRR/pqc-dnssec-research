@@ -6,3 +6,5 @@ coverage.out
 .DS_Store
 *.local.*
 /.idea/
+/.openidea/
+*.pcap

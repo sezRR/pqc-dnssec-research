@@ -1,4 +1,4 @@
-.PHONY: up demo up-ecdsa demo-ecdsa down test vet keys keys-ecdsa verify verify-ecdsa bench bench-docker
+.PHONY: up demo up-ecdsa demo-ecdsa down test vet keys keys-ecdsa verify verify-ecdsa bench bench-docker netem-up netem-matrix netem-smoke
 
 BENCH_TIME ?= 1s
 BENCH_COUNT ?= 3
@@ -17,7 +17,7 @@ demo-ecdsa: up-ecdsa
 	docker compose --profile ecdsa run --rm verifier-ecdsa
 
 down:
-	docker compose --profile ecdsa down
+	docker compose --profile ecdsa --profile netem down
 
 test:
 	go test -race ./...
@@ -43,3 +43,15 @@ bench:
 
 bench-docker:
 	docker compose run --rm --build benchmarks -benchtime=$(BENCH_TIME) -count=$(BENCH_COUNT) -cpu=$(BENCH_CPU)
+
+# Network-emulation matrix against the live servers (scripts/run_matrix.sh).
+# Override CONFIGS, DELAYS, LOSSES, COUNT, QTYPES, BENCH_FLAGS, or RUN_ID.
+netem-up:
+	docker compose --profile netem up -d --build --wait coredns coredns-ecdsa
+	docker compose --profile netem up -d --build netbench netem-mldsa44 netem-ecdsa
+
+netem-matrix:
+	scripts/run_matrix.sh
+
+netem-smoke:
+	RUN_ID=smoke DELAYS="0 25" LOSSES="0 5" COUNT=20 scripts/run_matrix.sh

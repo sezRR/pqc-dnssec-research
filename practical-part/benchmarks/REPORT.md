@@ -191,6 +191,44 @@ Both platform runs passed all 40 benchmark cases with three samples per case:
 
 ---
 
+## Network emulation with packet loss
+
+The in-process model above has no packet loss. The netem matrix
+(`make netem-matrix`; see the README) measures the live CoreDNS containers over
+the Compose network, with tc netem impairing both directions: one-way delay
+0/10/50/100 ms × loss 0/1/5/10 % per direction, 200 verified queries per cell
+(A and DNSKEY alternating), UDP timeout 1 s × 3 tries, TCP timeout 5 s. Run
+[20261204T193925Z](results/netem/20261204T193925Z/summary.md) has the full
+tables; each cell directory holds the per-query CSVs.
+
+- **Size (RQ1).** Without loss, an ECDSA lookup took 2 packets and 310–358
+  wire bytes. An ML-DSA-44 lookup took 14–16 packets and 3,560–4,980 wire
+  bytes (TC=1 reply, TCP handshake, 2–3 answer segments, teardown): 11–14×
+  the bytes. CoreDNS used 489 µs of CPU per ML-DSA-44 query versus 51 µs for
+  ECDSA; each ML-DSA-44 answer is signed online twice, for UDP and for TCP.
+- **Round trips, eq. (latency).** Loss-free ML-DSA-44 medians were
+  2.94–3.04× the ECDSA medians on the same path (e.g., 620.5 ms versus
+  207.9 ms at 200 ms nominal RTT), matching the model's *k* = 3 for TCP
+  fallback.
+- **Loss, eq. (loss).** A lookup was hit by loss when it needed a UDP retry or
+  a TCP retransmission before the answer. With *n* = 2 critical packets for
+  ECDSA and 7–8 for ML-DSA-44, P = 1 − (1 − p)^n predicted 30.2–33.7 % of
+  ML-DSA-44 lookups at 5 % loss and 52.2–57.0 % at 10 %. Measured: 32.0–33.2 %
+  and 56.0 %. For ECDSA, it predicted 9.8 % and 19.0 %; measured 7.8–9.5 % and
+  16.0–18.5 %.
+- **Latency under loss (RQ2).** Each hit costs a timeout: a 1 s UDP retry, a
+  1 s SYN retransmission, or a TCP retransmission timeout of at least 200 ms.
+  At 10 % loss, ML-DSA-44 medians at 100–200 ms RTT rose by 42–45 % (e.g.,
+  620.5 → 879.5 ms), because more than half of the lookups were hit. ECDSA
+  medians did not move. 98–100 % of lookups succeeded in every cell.
+
+Inside the OrbStack VM, timers fire late and process wake-ups add time, so an
+emulated round trip took a few milliseconds more than nominal (106.7 ms ICMP
+and 107.6 ms for an ECDSA lookup at 100 ms nominal). The summary therefore
+reports *k* against both the nominal RTT and the measured UDP exchange.
+
+---
+
 ## Tip
 
 Reproduce from the repository root:

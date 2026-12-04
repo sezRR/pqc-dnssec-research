@@ -51,7 +51,7 @@ services:
 
   keygen-ecdsa:
     <<: *demo
-    profiles: [ecdsa]
+    profiles: [ecdsa, netem]
     entrypoint: ["/usr/local/bin/keygen"]
     command: ["-algorithm", "ecdsa", "-private-dir", "/private", "-public-dir", "/public"]
     network_mode: none
@@ -61,7 +61,7 @@ services:
 
   coredns-ecdsa:
     <<: *demo
-    profiles: [ecdsa]
+    profiles: [ecdsa, netem]
     depends_on:
       keygen-ecdsa:
         condition: service_completed_successfully
@@ -105,6 +105,57 @@ services:
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
+
+  # Network-emulation benchmark (profile: netem); see scripts/run_matrix.sh.
+  # Each shaper joins a server's network and PID namespaces: it impairs the
+  # server's inbound traffic with tc netem, and /proc/1 is the CoreDNS process,
+  # whose CPU time and memory the matrix script records.
+  netem-mldsa44: &shaper
+    image: coredns-pqc:netem
+    build:
+      context: .
+      target: netem
+    profiles: [netem]
+    network_mode: service:coredns
+    pid: service:coredns
+    depends_on:
+      coredns:
+        condition: service_healthy
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN]
+    security_opt:
+      - no-new-privileges:true
+
+  netem-ecdsa:
+    <<: *shaper
+    network_mode: service:coredns-ecdsa
+    pid: service:coredns-ecdsa
+    depends_on:
+      coredns-ecdsa:
+        condition: service_healthy
+
+  # Measurement client: shapes its own inbound traffic, captures packets, and
+  # runs the bench client against both servers over the Compose network.
+  netbench:
+    image: coredns-pqc:netbench
+    build:
+      context: .
+      target: netbench
+    profiles: [netem]
+    init: true
+    depends_on:
+      coredns:
+        condition: service_healthy
+      coredns-ecdsa:
+        condition: service_healthy
+    volumes:
+      - trust_anchors:/trust/mldsa44:ro
+      - ecdsa_trust_anchors:/trust/ecdsa:ro
+      - ./benchmarks/results/netem:/data
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, NET_RAW]
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   signing_keys:

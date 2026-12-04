@@ -1,0 +1,3 @@
+qdisc netem 805c: root refcnt 2 limit 10000 delay 100ms loss 10% seed 5055493651418746645
+ Sent 19979 bytes 243 pkt (dropped 21, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

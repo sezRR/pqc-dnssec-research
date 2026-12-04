@@ -1,0 +1,5 @@
+PING coredns-ecdsa (192.168.167.3): 56 data bytes
+
+--- coredns-ecdsa ping statistics ---
+20 packets transmitted, 18 packets received, 10% packet loss
+round-trip min/avg/max = 21.075/23.509/25.136 ms
