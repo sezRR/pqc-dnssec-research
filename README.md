@@ -36,16 +36,23 @@ post-quantum DNSSEC.
 ```
 .
 ├── README.md
-└── theoretical-part/                     # Project – Part 1 (report)
-    ├── DNSSEC_Theoretical_Part_IEEE.tex  # report source (IEEE conference template)
-    ├── DNSSEC_Theoretical_Part_IEEE.pdf  # compiled report
-    ├── figures/                          # figures used in the report
-    ├── IEEEtran.cls                      # IEEE LaTeX class
-    └── IEEEtran_HOWTO.pdf                # IEEE template documentation
+├── theoretical-part/                     # Project – Part 1 (report)
+│   ├── DNSSEC_Theoretical_Part_IEEE.tex  # report source (IEEE conference template)
+│   ├── DNSSEC_Theoretical_Part_IEEE.pdf  # compiled report
+│   ├── figures/                          # figures used in the report
+│   ├── IEEEtran.cls                      # IEEE LaTeX class
+│   └── IEEEtran_HOWTO.pdf                # IEEE template documentation
+└── practical-part/                       # Project – Part 2 (testbed and measurements)
+    ├── README.md                         # how to run the testbed and the benchmarks
+    ├── plugin/pqc/, pqc/, ecdsa/         # CoreDNS plugin, ML-DSA-44 and ECDSA P-256 DNSSEC
+    ├── client/, cmd/                     # DNS client, keygen, verifier, bench, netsummary
+    ├── scripts/                          # tc netem shaping and the measurement matrix
+    ├── benchmarks/                       # Go benchmarks, report, and measured results
+    └── compose.yaml, Dockerfile          # OrbStack / Docker Compose testbed
 ```
 
-The practical part (Project – Part 2: testbed, measurements, and results) will
-be added in a separate directory.
+See [`practical-part/README.md`](practical-part/README.md) for running the
+testbed, the Go benchmarks, and the network-emulation matrix.
 
 ## Building the report
 

@@ -261,6 +261,57 @@ IP/transport headers. `B/op` is Go allocation data, not network bytes.
 See [the benchmark report](benchmarks/REPORT.md) and
 [`benchmarks/results/`](benchmarks/results/) for measured results and commands.
 
+### Network emulation: real delay and packet loss
+
+```sh
+make netem-smoke    # 2 configs x 2 delays x 2 loss rates x 20 queries; a few minutes
+make netem-matrix   # delay 0/10/50/100 ms x loss 0/1/5/10 %, 200 queries per cell
+make netem-matrix CONFIGS=mldsa44 DELAYS="0 50" LOSSES="0 5" COUNT=100
+make down
+```
+
+The matrix measures the real CoreDNS containers over the Compose bridge
+network (MTU 1500) instead of in-process sleeps. For each configuration
+(`ecdsa`, `mldsa44`), one-way delay, and loss rate, `scripts/run_matrix.sh`:
+
+1. **Impairs both directions** with tc netem. `scripts/shape.sh` redirects an
+   endpoint's inbound IPv4 traffic through an `ifb` device and applies
+   `delay d loss p` there, on the client (`netbench`) and on the server (a
+   `netem-*` sidecar in the CoreDNS container's network namespace). Each
+   direction gets delay *d* and independent loss *p*, so RTT = 2*d*. Shaping
+   inbound rather than outbound traffic keeps losses visible: the client
+   capture records every packet as sent, so a retransmission shows up as a
+   duplicate.
+2. **Turns off TSO, GSO, and GRO** on both container interfaces and on their
+   host-side veth peers in the Docker VM. Otherwise GRO merges a multi-segment
+   answer in transit, netem drops it as one packet, and the capture records one
+   frame.
+3. **Captures** the client's DNS packets with tcpdump (headers only), pings the
+   server for the shaped ICMP RTT, and records CoreDNS CPU time (summed over
+   `/proc/1/task/*/schedstat` through the sidecar's shared PID namespace) and
+   memory.
+4. **Runs `cmd/bench`**, which authenticates the DNSKEY against the pinned DS
+   once, then sends sequential queries (A and DNSKEY, alternating) with a 1 s
+   UDP timeout x 3 tries and a 5 s TCP fallback timeout, and verifies every
+   answer. Every query becomes a CSV row, including timeouts and failures.
+5. **Summarizes** with `cmd/netsummary`, which matches packets to queries by
+   client port and time, counts packets, wire bytes, and TCP retransmissions
+   per query, and writes `summary.csv` and `summary.md`: response sizes (RQ1),
+   latency against the round-trip model, latency and success under loss (RQ2),
+   the packet-loss model P = 1 - (1 - p)^n, and netem calibration.
+
+Results go to `benchmarks/results/netem/<run-id>/`, one directory per cell
+(`queries.csv`, `query_packets.csv`, `meta.json`, `ping.txt`,
+`server-cpu.txt`, `server-mem.txt`, `tc-*.txt`) plus `environment.txt` and
+the two summaries. Raw `capture.pcap` files are gitignored.
+
+**Testbed caveat.** Inside the OrbStack VM, timers fire 1-4 ms late and waking
+a process adds more, so each emulated round trip takes a few milliseconds more
+than 2*d*: at a nominal 50 ms RTT, about 55 ms for ICMP and 58 ms for a DNS
+exchange. The summary therefore also reports the ICMP RTT and compares
+ML-DSA-44 latency with the measured UDP exchange on the same path, not only
+with 2*d*.
+
 Tests exercise the two public boundaries: DNSSEC signing/verification and live
 DNS transport. They cover wire round trips, tampering, substituted keys,
 signature validity and metadata, canonicalization checked independently against
@@ -270,8 +321,11 @@ miekg/dns, UDP budgets, DO behavior, and complete signed answers after TCP retry
 - `pqc/`: algorithm-18 DNSKEY/RRSIG encoding, signing, verification, DS matching.
 - `ecdsa/`: algorithm-13 DNSSEC using Go P-256 and miekg/dns.
 - `benchmarks/`: crypto and live transport benchmarks with controlled latency.
-- `client/`: explicit UDP-first/TCP-fallback client and signed-RRset extraction.
+- `client/`: explicit UDP-first/TCP-fallback client with UDP retry, and
+  signed-RRset extraction.
 - `cmd/coredns/`, `cmd/keygen/`, `cmd/verify/`: runnable Go tools.
+- `cmd/bench/`, `cmd/netsummary/`, `scripts/`: network-emulation matrix
+  (bench client, summary, netem shaping and orchestration).
 - `compose.yaml`, `Dockerfile`, `Corefile`: OrbStack-compatible container demo.
 
 References: [CIRCL](https://github.com/cloudflare/circl),
