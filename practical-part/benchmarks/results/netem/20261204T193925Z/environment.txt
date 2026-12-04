@@ -1,0 +1,8 @@
+Recorded UTC: 2026-12-04T19:39:35Z
+Matrix: CONFIGS='ecdsa mldsa44' DELAYS='0 10 50 100' LOSSES='0 1 5 10' COUNT=200 QTYPES=A,DNSKEY BENCH_FLAGS=''
+Git: dd3475d648297332cde0227c948ac6bc69c31104
+Host: Darwin 27.2.0 arm64
+Docker: 29.8.2 kernel=7.2.12-orbstack-00394-gbecdd6130068 linux/aarch64 CPUs=14 Memory=16818343936
+Client: Linux 7.2.12-orbstack-00394-gbecdd6130068 aarch64 tc utility, iproute2-6.15.0 tcpdump version 4.99.5
+Client eth0 MTU: 1500
+Offloads: TSO/GSO/GRO off on every container eth0 and on its host-side veth peer

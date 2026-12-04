@@ -1,0 +1,27 @@
+{
+  "config": "ecdsa",
+  "server": "192.168.167.3:1053",
+  "zone": "pqc.test.",
+  "qtypes": [
+    "A",
+    "DNSKEY"
+  ],
+  "count": 200,
+  "warmup": 3,
+  "delay_ms": 0,
+  "loss_pct": 10,
+  "udp_size": 1232,
+  "udp_timeout_ms": 1000,
+  "udp_tries": 3,
+  "tcp_timeout_ms": 5000,
+  "dnskey_algorithm": 13,
+  "dnskey_key_tag": 15278,
+  "key_auth_attempts": 1,
+  "started": "2026-12-04T19:40:22.21573457Z",
+  "finished": "2026-12-04T19:41:10.594106642Z",
+  "ok": 198,
+  "client_cpu_user_ns": 112108000,
+  "client_cpu_system_ns": 76470000,
+  "client_maxrss_kb": 9464,
+  "go_version": "go1.26.6"
+}

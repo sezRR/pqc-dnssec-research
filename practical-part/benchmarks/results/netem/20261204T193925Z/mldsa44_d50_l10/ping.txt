@@ -1,0 +1,5 @@
+PING coredns (192.168.167.2): 56 data bytes
+
+--- coredns ping statistics ---
+20 packets transmitted, 19 packets received, 5% packet loss
+round-trip min/avg/max = 103.179/106.788/110.451 ms

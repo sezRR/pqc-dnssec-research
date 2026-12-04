@@ -1,0 +1,27 @@
+{
+  "config": "mldsa44",
+  "server": "192.168.167.2:1053",
+  "zone": "pqc.test.",
+  "qtypes": [
+    "A",
+    "DNSKEY"
+  ],
+  "count": 200,
+  "warmup": 3,
+  "delay_ms": 0,
+  "loss_pct": 0,
+  "udp_size": 1232,
+  "udp_timeout_ms": 1000,
+  "udp_tries": 3,
+  "tcp_timeout_ms": 5000,
+  "dnskey_algorithm": 18,
+  "dnskey_key_tag": 357,
+  "key_auth_attempts": 1,
+  "started": "2026-12-04T19:49:56.257653497Z",
+  "finished": "2026-12-04T19:49:56.386702955Z",
+  "ok": 200,
+  "client_cpu_user_ns": 20657000,
+  "client_cpu_system_ns": 10935000,
+  "client_maxrss_kb": 11164,
+  "go_version": "go1.26.6"
+}
