@@ -1,0 +1,5 @@
+measure,config,cpu_us,ratio
+CoreDNS server (sign and answer),ECDSA P-256,50.808,1
+Client (exchange and verify),ECDSA P-256,61.68,1
+CoreDNS server (sign and answer),ML-DSA-44,489.422,9.633
+Client (exchange and verify),ML-DSA-44,157.96,2.561

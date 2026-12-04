@@ -1,0 +1,9 @@
+measure,config,qtype,value,ratio,queries
+Wire bytes per lookup,ECDSA P-256,A,310,1,400
+Packets per lookup,ECDSA P-256,A,2,1,400
+Wire bytes per lookup,ECDSA P-256,DNSKEY,358,1,400
+Packets per lookup,ECDSA P-256,DNSKEY,2,1,400
+Wire bytes per lookup,ML-DSA-44,A,3560,11.484,400
+Packets per lookup,ML-DSA-44,A,14,7,400
+Wire bytes per lookup,ML-DSA-44,DNSKEY,4980,13.911,400
+Packets per lookup,ML-DSA-44,DNSKEY,16,8,400

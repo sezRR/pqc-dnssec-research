@@ -227,6 +227,19 @@ emulated round trip took a few milliseconds more than nominal (106.7 ms ICMP
 and 107.6 ms for an ECDSA lookup at 100 ms nominal). The summary therefore
 reports *k* against both the nominal RTT and the measured UDP exchange.
 
+`make plots` draws these results (`analysis/plots.R`) into
+[figures/](results/netem/20261204T193925Z/figures/), as PDF and PNG, with the
+plotted numbers in `figures/data/`:
+
+| Figure | Finding |
+| --- | --- |
+| [fig1_size](results/netem/20261204T193925Z/figures/fig1_size.png) | 11.5–13.9× the wire bytes, 7–8× the packets |
+| [fig2_cpu](results/netem/20261204T193925Z/figures/fig2_cpu.png) | 9.6× the CoreDNS CPU, 2.6× the client CPU per query |
+| [fig3_latency_model](results/netem/20261204T193925Z/figures/fig3_latency_model.png) | ML-DSA-44 follows k = 3, ECDSA k = 1 |
+| [fig4_latency_loss](results/netem/20261204T193925Z/figures/fig4_latency_loss.png) | loss lifts ML-DSA-44 medians; ECDSA medians stay flat |
+| [fig5_latency_ecdf](results/netem/20261204T193925Z/figures/fig5_latency_ecdf.png) | timeout steps at 100 ms RTT, per loss rate |
+| [fig6_loss_model](results/netem/20261204T193925Z/figures/fig6_loss_model.png) | model prediction inside the 95 % interval in all 12 loss cells |
+
 ---
 
 ## Tip
