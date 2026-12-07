@@ -1,0 +1,10 @@
+# OS files
+.DS_Store
+
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Course handouts (not part of the project)
+Project evaluation criteria*.pdf
