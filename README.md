@@ -63,7 +63,8 @@ Details and the in-process Go benchmarks are in the
 the [run summary](practical-part/benchmarks/results/netem/20261204T193925Z/summary.md)
 and the plots in
 [`figures/`](practical-part/benchmarks/results/netem/20261204T193925Z/figures/).
-The slides of the video presentation are in
+The [video presentation](https://www.youtube.com/watch?v=RKEiQUwypyg) is on
+YouTube; its slides are in
 [`practical-part/docs/presentation.pdf`](practical-part/docs/presentation.pdf).
 
 ## Repository structure
