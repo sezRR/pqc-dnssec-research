@@ -29,7 +29,42 @@ post-quantum DNSSEC.
   post-quantum DNSSEC with TCP fallback change as path latency and packet loss
   increase?
 - **RQ3:** (Time permitting.) To what extent can ARRF or DNS over QUIC reduce
-  the overhead identified in RQ1 and RQ2?
+  the overhead identified in RQ1 and RQ2? Not measured in Part 2; left as
+  future work.
+
+## Results (Part 2)
+
+The testbed in [`practical-part/`](practical-part/) runs CoreDNS with a custom
+plugin that signs answers online with ML-DSA-44 (algorithm 18, Cloudflare
+CIRCL) or ECDSA P-256 (algorithm 13). Both use the same zone, server code, and
+1,232-byte UDP limit. A Go client authenticates the DNSKEY against a local DS
+and verifies every answer. tc netem impairs both directions with one-way delay
+0/10/50/100 ms and loss 0/1/5/10 %: 32 cells of 200 verified queries each,
+6,400 lookups in total.
+
+- **RQ1 – size.** Every signed ML-DSA-44 answer exceeded the UDP limit, came
+  back truncated (TC=1), and was retried over TCP; no ECDSA answer was. Without
+  loss, an ML-DSA-44 lookup took 14–16 packets and 3,560–4,980 wire bytes,
+  versus 2 packets and 310–358 bytes for ECDSA (11.5–13.9× the bytes). CoreDNS
+  used 489 µs of CPU per ML-DSA-44 query versus 51 µs, because it signs each
+  answer twice, for UDP and for TCP.
+- **RQ2 – latency.** Without loss, ML-DSA-44 latency follows T ≈ 3 · RTT and
+  ECDSA T ≈ 1 · RTT: measured k = 2.93–3.02 against a UDP exchange on the same
+  path, e.g. a 620.5 ms versus 207.9 ms median at 200 ms RTT.
+- **RQ2 – loss.** An ML-DSA-44 lookup has 7–8 critical packets, an ECDSA
+  lookup 2, and P = 1 − (1 − p)^n predicts the share of lookups hit by loss.
+  At 10 % loss, 56 % of ML-DSA-44 lookups were hit (predicted 52–57 %), versus
+  16–18.5 % for ECDSA (predicted 19 %). ML-DSA-44 medians at 100–200 ms RTT
+  rose by 42–45 %; ECDSA medians did not move. At least 98 % of lookups
+  succeeded in every cell.
+
+Details and the in-process Go benchmarks are in the
+[benchmark report](practical-part/benchmarks/REPORT.md); the full tables are in
+the [run summary](practical-part/benchmarks/results/netem/20261204T193925Z/summary.md)
+and the plots in
+[`figures/`](practical-part/benchmarks/results/netem/20261204T193925Z/figures/).
+The slides of the video presentation are in
+[`practical-part/docs/presentation.pdf`](practical-part/docs/presentation.pdf).
 
 ## Repository structure
 
@@ -48,6 +83,8 @@ post-quantum DNSSEC.
     ├── client/, cmd/                     # DNS client, keygen, verifier, bench, netsummary
     ├── scripts/                          # tc netem shaping and the measurement matrix
     ├── benchmarks/                       # Go benchmarks, report, and measured results
+    ├── analysis/                         # R script that draws the report figures
+    ├── docs/                             # architecture diagram and presentation slides
     └── compose.yaml, Dockerfile          # OrbStack / Docker Compose testbed
 ```
 
